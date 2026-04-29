@@ -4,19 +4,12 @@ import * as z from "zod"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
+  Form, FormControl, FormField,
+  FormItem, FormLabel, FormMessage,
 } from "@/components/ui/form"
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+  Select, SelectContent, SelectItem,
+  SelectTrigger, SelectValue,
 } from "@/components/ui/select"
 
 const schema = z.object({
@@ -29,12 +22,7 @@ const schema = z.object({
 export const Zod = () => {
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: {
-      username: "",
-      password: "",
-      phone: "",
-      role: "",
-    },
+    defaultValues: { username: "", password: "", phone: "", role: "" },
   })
 
   const onSubmit = (data) => {
@@ -49,60 +37,40 @@ export const Zod = () => {
           className="flex flex-col gap-4 w-full max-w-md p-6 border rounded-lg shadow"
         >
           <h1 className="text-2xl font-bold">Register</h1>
-
-          <FormField
-            control={form.control}
-            name="username"
+          <FormField control={form.control} name="username"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Username</FormLabel>
-                <FormControl>
-                  <Input placeholder="Ismingiz" {...field} />
-                </FormControl>
+                <FormControl><Input placeholder="Ismingiz" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-
-          <FormField
-            control={form.control}
-            name="password"
+          <FormField control={form.control} name="password"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Password</FormLabel>
-                <FormControl>
-                  <Input type="password" placeholder="********" {...field} />
-                </FormControl>
+                <FormControl><Input type="password" placeholder="********" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-
-          <FormField
-            control={form.control}
-            name="phone"
+          <FormField control={form.control} name="phone"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Telefon raqam</FormLabel>
-                <FormControl>
-                  <Input placeholder="+998901234567" {...field} />
-                </FormControl>
+                <FormControl><Input placeholder="+998901234567" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-
-          <FormField
-            control={form.control}
-            name="role"
+          <FormField control={form.control} name="role"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Role</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Role tanlang" />
-                    </SelectTrigger>
+                    <SelectTrigger><SelectValue placeholder="Role tanlang" /></SelectTrigger>
                   </FormControl>
                   <SelectContent>
                     <SelectItem value="admin">Admin</SelectItem>
@@ -113,7 +81,6 @@ export const Zod = () => {
               </FormItem>
             )}
           />
-
           <Button type="submit">Ro'yxatdan o'tish</Button>
         </form>
       </Form>
